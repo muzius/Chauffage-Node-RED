@@ -35,7 +35,7 @@
         "id": "d9f73d01aefd6cf4",
         "type": "tab",
         "label": "Courbe de chauffe",
-        "disabled": false,
+        "disabled": true,
         "info": "",
         "env": []
     },
@@ -54,19 +54,6 @@
         "disabled": false,
         "info": "",
         "env": []
-    },
-    {
-        "id": "edacb78f.e46bb8",
-        "type": "serial-port",
-        "serialport": "/dev/ttyACM0",
-        "serialbaud": "9600",
-        "databits": "8",
-        "parity": "none",
-        "stopbits": "1",
-        "newline": "\\n",
-        "bin": "false",
-        "out": "char",
-        "addchar": false
     },
     {
         "id": "ee5cd5699662a4d3",
@@ -429,30 +416,20 @@
     {
         "id": "cfce575c6711bc96",
         "type": "arduino-board",
-        "device": "/dev/ttyUSB0",
-        "name": "Arduino Tableau",
-        "samplingInt": "",
-        "log2consol": false
+        "device": "/dev/ttyUSB0"
     },
     {
         "id": "1eefafb17ac9eb3a",
         "type": "ui-base",
         "name": "Chauffage",
         "path": "/dashboard",
-        "appIcon": "",
         "includeClientData": true,
         "acceptsClientConfig": [
             "ui-control",
             "ui-notification"
         ],
         "showPathInSidebar": false,
-        "headerContent": "dashboard",
-        "navigationStyle": "default",
-        "titleBarStyle": "default",
-        "showReconnectNotification": false,
-        "notificationDisplayTime": 5,
-        "showDisconnectNotification": false,
-        "allowInstall": true
+        "navigationStyle": "default"
     },
     {
         "id": "59ba092d0a2ecbbe",
@@ -467,54 +444,80 @@
         }
     },
     {
-        "id": "c39df7bfefa4dedc",
-        "type": "ui-page",
-        "name": "Main",
-        "ui": "1eefafb17ac9eb3a",
-        "path": "/",
-        "icon": "heating-coil",
-        "layout": "grid",
-        "theme": "59ba092d0a2ecbbe",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "order": 1,
-        "className": "",
-        "visible": true,
-        "disabled": false
+        "id": "9d8bfd7e0d216779",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#15617e",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
     },
     {
-        "id": "c842328fcbb96582",
-        "type": "ui-group",
-        "name": "Environnement",
-        "page": "c39df7bfefa4dedc",
-        "width": "12",
-        "height": "1",
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
+        "id": "5075a7d8e4947586",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "a3975d0f26563a3d",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "092547d34959327c",
+        "type": "ui-theme",
+        "name": "Theme Name",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        }
+    },
+    {
+        "id": "8846941fd0ee0b4d",
+        "type": "ha-device-config",
+        "name": "RPC",
+        "hwVersion": "",
+        "manufacturer": "Node-RED",
+        "model": "",
+        "swVersion": ""
     },
     {
         "id": "a5986c3613f86bbc",
@@ -547,13 +550,245 @@
         "enableGlobalContextStore": false
     },
     {
-        "id": "8846941fd0ee0b4d",
-        "type": "ha-device-config",
-        "name": "RPC",
-        "hwVersion": "",
-        "manufacturer": "Node-RED",
-        "model": "",
-        "swVersion": ""
+        "id": "c39df7bfefa4dedc",
+        "type": "ui-page",
+        "name": "Main",
+        "ui": "1eefafb17ac9eb3a",
+        "path": "/",
+        "icon": "heating-coil",
+        "layout": "grid",
+        "theme": "59ba092d0a2ecbbe",
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "c8cec2b67cc833d7",
+        "type": "ui-page",
+        "name": "pour test",
+        "ui": "1eefafb17ac9eb3a",
+        "path": "/test",
+        "icon": "hard-hat",
+        "layout": "notebook",
+        "theme": "9d8bfd7e0d216779",
+        "order": 5,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "2f1d77c8b1871c36",
+        "type": "ui-page",
+        "name": "Automation",
+        "ui": "1eefafb17ac9eb3a",
+        "path": "/automation",
+        "icon": "robot",
+        "layout": "grid",
+        "theme": "59ba092d0a2ecbbe",
+        "order": 3,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "68f5d0b7c3f78072",
+        "type": "ui-page",
+        "name": "Réglage",
+        "ui": "1eefafb17ac9eb3a",
+        "path": "/reglage",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "59ba092d0a2ecbbe",
+        "order": 2,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "6d1528b647168ed7",
+        "type": "ui-page",
+        "name": "Page 5",
+        "ui": "1eefafb17ac9eb3a",
+        "path": "/page5",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "59ba092d0a2ecbbe",
+        "order": 6,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "fe17aaa264cca45a",
+        "type": "ui-page",
+        "name": "Table",
+        "ui": "1eefafb17ac9eb3a",
+        "path": "/table",
+        "icon": "table",
+        "layout": "notebook",
+        "theme": "5075a7d8e4947586",
+        "order": 7,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "0a90f52e8742b298",
+        "type": "ui-page",
+        "name": "SVG",
+        "ui": "1eefafb17ac9eb3a",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "092547d34959327c",
+        "order": -1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "c842328fcbb96582",
+        "type": "ui-group",
+        "name": "Environnement",
+        "page": "c39df7bfefa4dedc",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6003beaf3e655f88",
+        "type": "ui-group",
+        "name": "Sondes chauffage",
+        "page": "c39df7bfefa4dedc",
+        "width": 12,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "51713a7681769857",
+        "type": "ui-group",
+        "name": "Accumulateur",
+        "page": "c39df7bfefa4dedc",
+        "width": "12",
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "45f5ebcd30441960",
+        "type": "ui-group",
+        "name": "Default Value",
+        "page": "c8cec2b67cc833d7",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "bacaa95877a7dfb6",
+        "type": "ui-group",
+        "name": "Electricité",
+        "page": "c39df7bfefa4dedc",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "99f0023e00974b68",
+        "type": "ui-group",
+        "name": "Vannes",
+        "page": "68f5d0b7c3f78072",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "95506f33052e25ed",
+        "type": "ui-group",
+        "name": "Control",
+        "page": "c39df7bfefa4dedc",
+        "width": 12,
+        "height": 1,
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "8a130ec69c98b616",
+        "type": "ui-group",
+        "name": "Chaudière",
+        "page": "c39df7bfefa4dedc",
+        "width": "12",
+        "height": 1,
+        "order": 7,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "e197d4821334d0c0",
+        "type": "ui-group",
+        "name": "Basic Table",
+        "page": "fe17aaa264cca45a",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "eaccc7ab948dd75e",
+        "type": "ui-group",
+        "name": "Corps de chauffe",
+        "page": "c39df7bfefa4dedc",
+        "width": "12",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "65805ec358e05ea4",
+        "type": "ui-group",
+        "name": "SVG demos",
+        "page": "0a90f52e8742b298",
+        "width": "10",
+        "height": "10",
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
     },
     {
         "id": "b895c8447c24bf3d",
@@ -1254,319 +1489,17 @@
         "debugEnabled": false
     },
     {
-        "id": "6003beaf3e655f88",
-        "type": "ui-group",
-        "name": "Sondes chauffage",
-        "page": "c39df7bfefa4dedc",
-        "width": 12,
-        "height": 1,
-        "order": 4,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "51713a7681769857",
-        "type": "ui-group",
-        "name": "Accumulateur",
-        "page": "c39df7bfefa4dedc",
-        "width": "12",
-        "height": 1,
-        "order": 5,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "9d8bfd7e0d216779",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#ffffff",
-            "primary": "#15617e",
-            "bgPage": "#eeeeee",
-            "groupBg": "#ffffff",
-            "groupOutline": "#cccccc"
-        },
-        "sizes": {
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
-    },
-    {
-        "id": "c8cec2b67cc833d7",
-        "type": "ui-page",
-        "name": "pour test",
-        "ui": "1eefafb17ac9eb3a",
-        "path": "/test",
-        "icon": "hard-hat",
-        "layout": "notebook",
-        "theme": "9d8bfd7e0d216779",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "order": 5,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "45f5ebcd30441960",
-        "type": "ui-group",
-        "name": "Default Value",
-        "page": "c8cec2b67cc833d7",
-        "width": "6",
-        "height": "1",
-        "order": 1,
-        "showTitle": false,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "bacaa95877a7dfb6",
-        "type": "ui-group",
-        "name": "Electricité",
-        "page": "c39df7bfefa4dedc",
-        "width": "12",
-        "height": 1,
-        "order": 2,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "e21b1c9b58ba65f6",
-        "type": "ui-link",
-        "name": "Node-RED",
-        "ui": "1eefafb17ac9eb3a",
-        "path": "http://192.168.1.20:1880/",
-        "icon": "tools",
-        "order": 4,
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "2f1d77c8b1871c36",
-        "type": "ui-page",
-        "name": "Automation",
-        "ui": "1eefafb17ac9eb3a",
-        "path": "/automation",
-        "icon": "robot",
-        "layout": "grid",
-        "theme": "59ba092d0a2ecbbe",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "order": 3,
-        "className": "",
-        "visible": true,
-        "disabled": false
-    },
-    {
-        "id": "68f5d0b7c3f78072",
-        "type": "ui-page",
-        "name": "Réglage",
-        "ui": "1eefafb17ac9eb3a",
-        "path": "/reglage",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "59ba092d0a2ecbbe",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "order": 2,
-        "className": "",
-        "visible": true,
-        "disabled": false
-    },
-    {
-        "id": "99f0023e00974b68",
-        "type": "ui-group",
-        "name": "Vannes",
-        "page": "68f5d0b7c3f78072",
-        "width": 6,
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "6d1528b647168ed7",
-        "type": "ui-page",
-        "name": "Page 5",
-        "ui": "1eefafb17ac9eb3a",
-        "path": "/page5",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "59ba092d0a2ecbbe",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": 0,
-                "cols": 3
-            },
-            {
-                "name": "Tablet",
-                "px": 576,
-                "cols": 6
-            },
-            {
-                "name": "Small Desktop",
-                "px": 768,
-                "cols": 9
-            },
-            {
-                "name": "Desktop",
-                "px": 1024,
-                "cols": 12
-            }
-        ],
-        "order": 6,
-        "className": "",
-        "visible": true,
-        "disabled": false
-    },
-    {
-        "id": "95506f33052e25ed",
-        "type": "ui-group",
-        "name": "Control",
-        "page": "c39df7bfefa4dedc",
-        "width": 12,
-        "height": 1,
-        "order": 6,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "8a130ec69c98b616",
-        "type": "ui-group",
-        "name": "Chaudière",
-        "page": "c39df7bfefa4dedc",
-        "width": "12",
-        "height": 1,
-        "order": 7,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "5075a7d8e4947586",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#ffffff",
-            "primary": "#0094CE",
-            "bgPage": "#eeeeee",
-            "groupBg": "#ffffff",
-            "groupOutline": "#cccccc"
-        },
-        "sizes": {
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
-    },
-    {
-        "id": "fe17aaa264cca45a",
-        "type": "ui-page",
-        "name": "Table",
-        "ui": "1eefafb17ac9eb3a",
-        "path": "/table",
-        "icon": "table",
-        "layout": "notebook",
-        "theme": "5075a7d8e4947586",
-        "order": 7,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "e197d4821334d0c0",
-        "type": "ui-group",
-        "name": "Basic Table",
-        "page": "fe17aaa264cca45a",
-        "width": "6",
-        "height": "1",
-        "order": 1,
-        "showTitle": false,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
+        "id": "edacb78f.e46bb8",
+        "type": "serial-port",
+        "serialport": "/dev/ttyACM0",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": false
     },
     {
         "id": "e2ebcde4fd4b7414",
@@ -1589,74 +1522,13 @@
         "responsetimeout": 10000
     },
     {
-        "id": "a3975d0f26563a3d",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#ffffff",
-            "primary": "#0094CE",
-            "bgPage": "#eeeeee",
-            "groupBg": "#ffffff",
-            "groupOutline": "#cccccc"
-        },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
-    },
-    {
-        "id": "eaccc7ab948dd75e",
-        "type": "ui-group",
-        "name": "Corps de chauffe",
-        "page": "c39df7bfefa4dedc",
-        "width": "12",
-        "height": 1,
-        "order": 3,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "092547d34959327c",
-        "type": "ui-theme",
-        "name": "Theme Name",
-        "colors": {
-            "surface": "#ffffff",
-            "primary": "#0094ce",
-            "bgPage": "#eeeeee",
-            "groupBg": "#ffffff",
-            "groupOutline": "#cccccc"
-        }
-    },
-    {
-        "id": "0a90f52e8742b298",
-        "type": "ui-page",
-        "name": "SVG",
+        "id": "e21b1c9b58ba65f6",
+        "type": "ui-link",
+        "name": "Node-RED",
         "ui": "1eefafb17ac9eb3a",
-        "path": "/page2",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "092547d34959327c",
-        "order": -1,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "65805ec358e05ea4",
-        "type": "ui-group",
-        "name": "SVG demos",
-        "page": "0a90f52e8742b298",
-        "width": "10",
-        "height": "10",
-        "order": -1,
-        "showTitle": true,
-        "className": "",
+        "path": "http://192.168.1.20:1880/",
+        "icon": "tools",
+        "order": 4,
         "visible": "true",
         "disabled": "false"
     },
@@ -1826,6 +1698,7 @@
         "id": "d42f7d5dc0d3f9e4",
         "type": "arduino in",
         "z": "b4a9d9fc0fb382cd",
+        "d": true,
         "name": "5 alarme",
         "pin": "5",
         "state": "PULLUP",
@@ -1844,6 +1717,7 @@
         "id": "400df6855b277b01",
         "type": "arduino in",
         "z": "b4a9d9fc0fb382cd",
+        "d": true,
         "name": "1 CCY-F",
         "pin": "9",
         "state": "PULLUP",
@@ -1863,6 +1737,7 @@
         "id": "98d931b87d9d0d09",
         "type": "arduino in",
         "z": "b4a9d9fc0fb382cd",
+        "d": true,
         "name": "2 CCY-O",
         "pin": "8",
         "state": "PULLUP",
@@ -1882,6 +1757,7 @@
         "id": "b31dd3cdabd0e019",
         "type": "arduino in",
         "z": "b4a9d9fc0fb382cd",
+        "d": true,
         "name": "3 CLY-F",
         "pin": "7",
         "state": "PULLUP",
@@ -1900,6 +1776,7 @@
         "id": "092dfab12746ebbc",
         "type": "arduino in",
         "z": "b4a9d9fc0fb382cd",
+        "d": true,
         "name": "4 CLY-O",
         "pin": "6",
         "state": "PULLUP",
@@ -1918,6 +1795,7 @@
         "id": "477310160ab77025",
         "type": "arduino in",
         "z": "b4a9d9fc0fb382cd",
+        "d": true,
         "name": "6 extraction",
         "pin": "4",
         "state": "PULLUP",
@@ -2007,78 +1885,6 @@
                 "390f1787d0046827",
                 "1936f807828f4818"
             ]
-        ]
-    },
-    {
-        "id": "7a0231a99e992053",
-        "type": "ha-binary-sensor",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CCT",
-        "entityConfig": "83881b320c9c2553",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 710,
-        "y": 1080,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "1f814c7d23518d4b",
-        "type": "ha-sensor",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CCA",
-        "entityConfig": "ba0a1398b9454b80",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 990,
-        "y": 1540,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "f1b9bd71ebebf3e8",
-        "type": "ha-binary-sensor",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CC alm",
-        "entityConfig": "7c830c57c4b63de6",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 660,
-        "y": 640,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "98a19fb128e74d3d",
-        "type": "ha-sensor",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CCE",
-        "entityConfig": "b4a654fa94dfc54b",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 710,
-        "y": 820,
-        "wires": [
-            []
         ]
     },
     {
@@ -2194,6 +2000,7 @@
         "id": "69fafa6314cb1bf5",
         "type": "arduino in",
         "z": "b4a9d9fc0fb382cd",
+        "d": true,
         "name": "8 trappe",
         "pin": "2",
         "state": "PULLUP",
@@ -2422,54 +2229,6 @@
         "wires": []
     },
     {
-        "id": "9667b76d27477a1c",
-        "type": "ui-button-group",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CCY",
-        "group": "95506f33052e25ed",
-        "order": 2,
-        "width": 2,
-        "height": "2",
-        "label": "Vanne chaudière",
-        "className": "",
-        "rounded": true,
-        "useThemeColors": false,
-        "passthru": true,
-        "options": [
-            {
-                "label": "FER",
-                "icon": "",
-                "value": "fer",
-                "valueType": "str",
-                "color": "#0432ff"
-            },
-            {
-                "label": "CCY",
-                "icon": "",
-                "value": "false",
-                "valueType": "bool",
-                "color": "#ffffff"
-            },
-            {
-                "label": "OUV",
-                "icon": "",
-                "value": "ouv",
-                "valueType": "str",
-                "color": "#ffa200"
-            }
-        ],
-        "topic": "topic",
-        "topicType": "msg",
-        "x": 610,
-        "y": 200,
-        "wires": [
-            [
-                "ee7b9c64ee9013b0",
-                "7487a6fd3ff29a76"
-            ]
-        ]
-    },
-    {
         "id": "7487a6fd3ff29a76",
         "type": "debug",
         "z": "b4a9d9fc0fb382cd",
@@ -2485,109 +2244,6 @@
         "x": 820,
         "y": 280,
         "wires": []
-    },
-    {
-        "id": "66815e29767173dc",
-        "type": "ui-button-group",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CLY",
-        "group": "95506f33052e25ed",
-        "order": 4,
-        "width": 2,
-        "height": "2",
-        "label": "Vanne logement",
-        "className": "",
-        "rounded": true,
-        "useThemeColors": false,
-        "passthru": true,
-        "options": [
-            {
-                "label": "FER",
-                "icon": "",
-                "value": "fer",
-                "valueType": "str",
-                "color": "#0432ff"
-            },
-            {
-                "label": "CLY",
-                "icon": "",
-                "value": "false",
-                "valueType": "bool",
-                "color": "#ffffff"
-            },
-            {
-                "label": "OUV",
-                "icon": "",
-                "value": "ouv",
-                "valueType": "str",
-                "color": "#ffa200"
-            }
-        ],
-        "topic": "topic",
-        "topicType": "msg",
-        "x": 610,
-        "y": 420,
-        "wires": [
-            [
-                "3de172f738637c42"
-            ]
-        ]
-    },
-    {
-        "id": "1575baca9ed33bec",
-        "type": "ui-gauge",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CCT state",
-        "group": "8a130ec69c98b616",
-        "order": 1,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 2,
-        "height": "1",
-        "gtype": "gauge-tile",
-        "gstyle": "needle",
-        "title": "CCT",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "units",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "false",
-                "color": "#c5c5c5",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "1",
-                "color": "#000000",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "1",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 520,
-        "y": 1000,
-        "wires": [
-            [
-                "f7ff10c678fce529"
-            ]
-        ]
     },
     {
         "id": "aabf0ff61a2d20c1",
@@ -2636,125 +2292,6 @@
         "wires": [
             [
                 "030ce82e5bb8f621"
-            ]
-        ]
-    },
-    {
-        "id": "f7ff10c678fce529",
-        "type": "ui-state-timeline",
-        "z": "b4a9d9fc0fb382cd",
-        "group": "8a130ec69c98b616",
-        "name": "CCT  timeline",
-        "order": 2,
-        "width": 10,
-        "height": "2",
-        "label": "CCT Trappe",
-        "barHeight": "20",
-        "states": [
-            {
-                "label": "Ouvert",
-                "value": "0",
-                "valueType": "num",
-                "color": "#009933"
-            },
-            {
-                "label": "Fermée",
-                "value": "1",
-                "valueType": "num",
-                "color": "#999999"
-            }
-        ],
-        "timelineTimeFormat": "HH:mm",
-        "detailsTimeFormat": "HH:mm",
-        "minTimeLabelGap": 6,
-        "liveUpdate": true,
-        "rangeLimit": 24,
-        "rangeLimitUnit": "3600",
-        "showTimeMarkers": true,
-        "showOnlyStartEndTimes": false,
-        "x": 730,
-        "y": 1000,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "2f83aea221df4a24",
-        "type": "ui-text",
-        "z": "b4a9d9fc0fb382cd",
-        "group": "8a130ec69c98b616",
-        "order": 3,
-        "width": 2,
-        "height": 0,
-        "name": "CCT tmp fonct",
-        "label": "Temp de fonctionnement",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 740,
-        "y": 1040,
-        "wires": []
-    },
-    {
-        "id": "b2cc5e569772159d",
-        "type": "ui-gauge",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CCA I state",
-        "group": "8a130ec69c98b616",
-        "order": 7,
-        "value": "payload",
-        "valueType": "msg",
-        "width": "1",
-        "height": "1",
-        "gtype": "gauge-tile",
-        "gstyle": "needle",
-        "title": "CCA I",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "units",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "",
-                "color": "#c5c5c5",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "1",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "0",
-                "color": "#000000",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "1",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 790,
-        "y": 1440,
-        "wires": [
-            [
-                "3c7e7789d8c57c0b"
             ]
         ]
     },
@@ -2813,188 +2350,6 @@
         ]
     },
     {
-        "id": "3c7e7789d8c57c0b",
-        "type": "ui-state-timeline",
-        "z": "b4a9d9fc0fb382cd",
-        "group": "8a130ec69c98b616",
-        "name": "CCA  timeline",
-        "order": 9,
-        "width": "10",
-        "height": 2,
-        "label": "CCA Alimentation",
-        "barHeight": "20",
-        "states": [
-            {
-                "label": "Marche",
-                "value": "1",
-                "valueType": "num",
-                "color": "#009933"
-            },
-            {
-                "label": "Arret",
-                "value": "0",
-                "valueType": "num",
-                "color": "#999999"
-            }
-        ],
-        "timelineTimeFormat": "HH:mm",
-        "detailsTimeFormat": "HH:mm",
-        "minTimeLabelGap": 6,
-        "liveUpdate": true,
-        "rangeLimit": 2,
-        "rangeLimitUnit": "3600",
-        "showTimeMarkers": true,
-        "showOnlyStartEndTimes": false,
-        "x": 1010,
-        "y": 1440,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "4e23d608d5f0786a",
-        "type": "ui-text",
-        "z": "b4a9d9fc0fb382cd",
-        "group": "8a130ec69c98b616",
-        "order": 10,
-        "width": "2",
-        "height": "1",
-        "name": "CCA tmp fonct",
-        "label": "Temp de fonctionnement",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 1020,
-        "y": 1500,
-        "wires": []
-    },
-    {
-        "id": "1b09339107718d48",
-        "type": "ui-text",
-        "z": "b4a9d9fc0fb382cd",
-        "group": "8a130ec69c98b616",
-        "order": 6,
-        "width": 2,
-        "height": 0,
-        "name": "CCE tmp fonct",
-        "label": "Temp de fonctionnement",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 740,
-        "y": 780,
-        "wires": []
-    },
-    {
-        "id": "dbf7dd5a80078242",
-        "type": "ui-gauge",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CCE state",
-        "group": "8a130ec69c98b616",
-        "order": 4,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 2,
-        "height": "1",
-        "gtype": "gauge-tile",
-        "gstyle": "needle",
-        "title": "CCE",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "units",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "false",
-                "color": "#c5c5c5",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "1",
-                "color": "#000000",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "1",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 530,
-        "y": 740,
-        "wires": [
-            [
-                "94d68a8ffbdbbd31"
-            ]
-        ]
-    },
-    {
-        "id": "94d68a8ffbdbbd31",
-        "type": "ui-state-timeline",
-        "z": "b4a9d9fc0fb382cd",
-        "group": "8a130ec69c98b616",
-        "name": "CCE  timeline",
-        "order": 5,
-        "width": 10,
-        "height": 2,
-        "label": "CCE Extraction",
-        "barHeight": "20",
-        "states": [
-            {
-                "label": "Ouvert",
-                "value": "0",
-                "valueType": "num",
-                "color": "#009933"
-            },
-            {
-                "label": "Fermée",
-                "value": "1",
-                "valueType": "num",
-                "color": "#999999"
-            }
-        ],
-        "timelineTimeFormat": "HH:mm",
-        "detailsTimeFormat": "HH:mm",
-        "minTimeLabelGap": 6,
-        "liveUpdate": true,
-        "rangeLimit": 2,
-        "rangeLimitUnit": "3600",
-        "showTimeMarkers": true,
-        "showOnlyStartEndTimes": false,
-        "x": 730,
-        "y": 740,
-        "wires": [
-            []
-        ]
-    },
-    {
         "id": "0753bd3777e2699b",
         "type": "inject",
         "z": "b4a9d9fc0fb382cd",
@@ -3042,60 +2397,6 @@
             [
                 "45d0ac013dea62a4"
             ]
-        ]
-    },
-    {
-        "id": "1936f807828f4818",
-        "type": "ui-gauge",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "Alm state",
-        "group": "8a130ec69c98b616",
-        "order": 11,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 2,
-        "height": "1",
-        "gtype": "gauge-tile",
-        "gstyle": "needle",
-        "title": "Alm",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "units",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "",
-                "color": "#c5c5c5",
-                "text": "?",
-                "textType": "str"
-            },
-            {
-                "from": "0",
-                "color": "#ad1625",
-                "text": "Panne",
-                "textType": "str"
-            },
-            {
-                "from": "1",
-                "color": "#000000",
-                "text": "RAS",
-                "textType": "str"
-            }
-        ],
-        "min": 0,
-        "max": "1",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 500,
-        "y": 560,
-        "wires": [
-            []
         ]
     },
     {
@@ -3147,30 +2448,6 @@
                 "9bcb0a22e23097b4"
             ]
         ]
-    },
-    {
-        "id": "81b24ab5e761ef29",
-        "type": "ui-text",
-        "z": "b4a9d9fc0fb382cd",
-        "group": "8a130ec69c98b616",
-        "order": 12,
-        "width": 2,
-        "height": 0,
-        "name": "Alm time",
-        "label": "Alarme à",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 660,
-        "y": 600,
-        "wires": []
     },
     {
         "id": "edcea5fb331f24a3",
@@ -3330,21 +2607,6 @@
         "x": 190,
         "y": 1440,
         "wires": []
-    },
-    {
-        "id": "c235ae1f961fb926",
-        "type": "serial in",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "",
-        "serial": "e2ebcde4fd4b7414",
-        "x": 130,
-        "y": 1600,
-        "wires": [
-            [
-                "b55f2632a92edc66",
-                "c5371ea500d3ea82"
-            ]
-        ]
     },
     {
         "id": "b55f2632a92edc66",
@@ -3543,122 +2805,6 @@
         ]
     },
     {
-        "id": "cf6e9a2a64a60a56",
-        "type": "ui-gauge",
-        "z": "b4a9d9fc0fb382cd",
-        "name": "CCA O state",
-        "group": "8a130ec69c98b616",
-        "order": 8,
-        "value": "payload",
-        "valueType": "msg",
-        "width": "1",
-        "height": "1",
-        "gtype": "gauge-tile",
-        "gstyle": "needle",
-        "title": "CCA O",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "units",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "",
-                "color": "#c5c5c5",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "1",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "0",
-                "color": "#000000",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "1",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 790,
-        "y": 1520,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "21c0e969fd5980ec",
-        "type": "ui-chart",
-        "z": "b4a9d9fc0fb382cd",
-        "group": "8a130ec69c98b616",
-        "name": "",
-        "label": "tension [mV]",
-        "order": 13,
-        "chartType": "line",
-        "category": "",
-        "categoryType": "none",
-        "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "auto",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
-        "ymin": "0",
-        "ymax": "5000",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "false",
-        "pointRadius": 4,
-        "showLegend": false,
-        "removeOlder": 1,
-        "removeOlderUnit": "3600",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": 8,
-        "height": 2,
-        "className": "",
-        "interpolation": "linear",
-        "x": 790,
-        "y": 1560,
-        "wires": [
-            []
-        ]
-    },
-    {
         "id": "9993af963e5c90bb",
         "type": "change",
         "z": "b4a9d9fc0fb382cd",
@@ -3701,6 +2847,564 @@
         "x": 320,
         "y": 1640,
         "wires": []
+    },
+    {
+        "id": "9667b76d27477a1c",
+        "type": "ui-button-group",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CCY",
+        "group": "95506f33052e25ed",
+        "order": 2,
+        "width": 2,
+        "height": "2",
+        "label": "Vanne chaudière",
+        "rounded": true,
+        "useThemeColors": false,
+        "passthru": true,
+        "options": [
+            {
+                "label": "FER",
+                "icon": "",
+                "value": "fer",
+                "valueType": "str",
+                "color": "#0432ff"
+            },
+            {
+                "label": "CCY",
+                "icon": "",
+                "value": "false",
+                "valueType": "bool",
+                "color": "#ffffff"
+            },
+            {
+                "label": "OUV",
+                "icon": "",
+                "value": "ouv",
+                "valueType": "str",
+                "color": "#ffa200"
+            }
+        ],
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 610,
+        "y": 200,
+        "wires": [
+            [
+                "ee7b9c64ee9013b0",
+                "7487a6fd3ff29a76"
+            ]
+        ]
+    },
+    {
+        "id": "66815e29767173dc",
+        "type": "ui-button-group",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CLY",
+        "group": "95506f33052e25ed",
+        "order": 4,
+        "width": 2,
+        "height": "2",
+        "label": "Vanne logement",
+        "rounded": true,
+        "useThemeColors": false,
+        "passthru": true,
+        "options": [
+            {
+                "label": "FER",
+                "icon": "",
+                "value": "fer",
+                "valueType": "str",
+                "color": "#0432ff"
+            },
+            {
+                "label": "CLY",
+                "icon": "",
+                "value": "false",
+                "valueType": "bool",
+                "color": "#ffffff"
+            },
+            {
+                "label": "OUV",
+                "icon": "",
+                "value": "ouv",
+                "valueType": "str",
+                "color": "#ffa200"
+            }
+        ],
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 610,
+        "y": 420,
+        "wires": [
+            [
+                "3de172f738637c42"
+            ]
+        ]
+    },
+    {
+        "id": "2f83aea221df4a24",
+        "type": "ui-text",
+        "z": "b4a9d9fc0fb382cd",
+        "group": "8a130ec69c98b616",
+        "order": 3,
+        "width": 2,
+        "height": 0,
+        "name": "CCT tmp fonct",
+        "label": "Temp de fonctionnement",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 740,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "4e23d608d5f0786a",
+        "type": "ui-text",
+        "z": "b4a9d9fc0fb382cd",
+        "group": "8a130ec69c98b616",
+        "order": 10,
+        "width": "2",
+        "height": "1",
+        "name": "CCA tmp fonct",
+        "label": "Temp de fonctionnement",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 1020,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "1b09339107718d48",
+        "type": "ui-text",
+        "z": "b4a9d9fc0fb382cd",
+        "group": "8a130ec69c98b616",
+        "order": 6,
+        "width": 2,
+        "height": 0,
+        "name": "CCE tmp fonct",
+        "label": "Temp de fonctionnement",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 740,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "81b24ab5e761ef29",
+        "type": "ui-text",
+        "z": "b4a9d9fc0fb382cd",
+        "group": "8a130ec69c98b616",
+        "order": 12,
+        "width": 2,
+        "height": 0,
+        "name": "Alm time",
+        "label": "Alarme à",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 660,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "21c0e969fd5980ec",
+        "type": "ui-chart",
+        "z": "b4a9d9fc0fb382cd",
+        "group": "8a130ec69c98b616",
+        "name": "",
+        "label": "tension [mV]",
+        "order": 13,
+        "chartType": "line",
+        "category": "",
+        "categoryType": "none",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "yAxisProperty": "payload",
+        "ymin": "0",
+        "ymax": "5000",
+        "action": "append",
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "width": 8,
+        "height": 2,
+        "className": "",
+        "x": 790,
+        "y": 1560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1575baca9ed33bec",
+        "type": "ui-gauge",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CCT state",
+        "group": "8a130ec69c98b616",
+        "order": 1,
+        "width": 2,
+        "height": "1",
+        "gtype": "gauge-tile",
+        "gstyle": "needle",
+        "title": "CCT",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "false",
+                "color": "#c5c5c5",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1",
+                "color": "#000000",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 520,
+        "y": 1000,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b2cc5e569772159d",
+        "type": "ui-gauge",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CCA I state",
+        "group": "8a130ec69c98b616",
+        "order": 7,
+        "width": "1",
+        "height": "1",
+        "gtype": "gauge-tile",
+        "gstyle": "needle",
+        "title": "CCA I",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "",
+                "color": "#c5c5c5",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "0",
+                "color": "#000000",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 790,
+        "y": 1440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dbf7dd5a80078242",
+        "type": "ui-gauge",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CCE state",
+        "group": "8a130ec69c98b616",
+        "order": 4,
+        "width": 2,
+        "height": "1",
+        "gtype": "gauge-tile",
+        "gstyle": "needle",
+        "title": "CCE",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "false",
+                "color": "#c5c5c5",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1",
+                "color": "#000000",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 530,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1936f807828f4818",
+        "type": "ui-gauge",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "Alm state",
+        "group": "8a130ec69c98b616",
+        "order": 11,
+        "width": 2,
+        "height": "1",
+        "gtype": "gauge-tile",
+        "gstyle": "needle",
+        "title": "Alm",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "",
+                "color": "#c5c5c5",
+                "text": "?",
+                "textType": "str"
+            },
+            {
+                "from": "0",
+                "color": "#ad1625",
+                "text": "Panne",
+                "textType": "str"
+            },
+            {
+                "from": "1",
+                "color": "#000000",
+                "text": "RAS",
+                "textType": "str"
+            }
+        ],
+        "min": 0,
+        "max": "1",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 500,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cf6e9a2a64a60a56",
+        "type": "ui-gauge",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CCA O state",
+        "group": "8a130ec69c98b616",
+        "order": 8,
+        "width": "1",
+        "height": "1",
+        "gtype": "gauge-tile",
+        "gstyle": "needle",
+        "title": "CCA O",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "",
+                "color": "#c5c5c5",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "0",
+                "color": "#000000",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 790,
+        "y": 1520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7a0231a99e992053",
+        "type": "ha-binary-sensor",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CCT",
+        "entityConfig": "83881b320c9c2553",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 710,
+        "y": 1080,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f1b9bd71ebebf3e8",
+        "type": "ha-binary-sensor",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CC alm",
+        "entityConfig": "7c830c57c4b63de6",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 660,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1f814c7d23518d4b",
+        "type": "ha-sensor",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CCA",
+        "entityConfig": "ba0a1398b9454b80",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 990,
+        "y": 1540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "98a19fb128e74d3d",
+        "type": "ha-sensor",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "CCE",
+        "entityConfig": "b4a654fa94dfc54b",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 710,
+        "y": 820,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c235ae1f961fb926",
+        "type": "serial in",
+        "z": "b4a9d9fc0fb382cd",
+        "name": "",
+        "serial": "e2ebcde4fd4b7414",
+        "x": 130,
+        "y": 1600,
+        "wires": [
+            [
+                "b55f2632a92edc66",
+                "c5371ea500d3ea82"
+            ]
+        ]
     },
     {
         "id": "8cae6036f22da9f4",
@@ -4235,74 +3939,6 @@
         "wires": []
     },
     {
-        "id": "307c361b1568173d",
-        "type": "ui-switch",
-        "z": "bad0d5e8ce8cf0c6",
-        "name": "CLP (pompe logement)",
-        "label": "Pompe Logement (CLP)",
-        "group": "95506f33052e25ed",
-        "order": 9,
-        "width": "2",
-        "height": "1",
-        "passthru": true,
-        "decouple": false,
-        "topic": "topic",
-        "topicType": "msg",
-        "style": "",
-        "className": "",
-        "layout": "row-left-swapped",
-        "clickableArea": "switch",
-        "onvalue": "true",
-        "onvalueType": "bool",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "false",
-        "offvalueType": "bool",
-        "officon": "",
-        "offcolor": "",
-        "x": 490,
-        "y": 320,
-        "wires": [
-            [
-                "f7a54ac6d13f0484"
-            ]
-        ]
-    },
-    {
-        "id": "346508db2fc96785",
-        "type": "ui-switch",
-        "z": "bad0d5e8ce8cf0c6",
-        "name": "CCP(pompe chaudière)",
-        "label": "Pompe Chaudière (CCL)",
-        "group": "95506f33052e25ed",
-        "order": 7,
-        "width": 2,
-        "height": "1",
-        "passthru": true,
-        "decouple": false,
-        "topic": "topic",
-        "topicType": "msg",
-        "style": "",
-        "className": "",
-        "layout": "row-left-swapped",
-        "clickableArea": "label",
-        "onvalue": "true",
-        "onvalueType": "bool",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "false",
-        "offvalueType": "bool",
-        "officon": "",
-        "offcolor": "",
-        "x": 310,
-        "y": 160,
-        "wires": [
-            [
-                "0af208023f4261b1"
-            ]
-        ]
-    },
-    {
         "id": "f7a54ac6d13f0484",
         "type": "function",
         "z": "bad0d5e8ce8cf0c6",
@@ -4343,108 +3979,6 @@
             ]
         ],
         "icon": "node-red/swap.svg"
-    },
-    {
-        "id": "bc6326746b4fa637",
-        "type": "ui-switch",
-        "z": "bad0d5e8ce8cf0c6",
-        "name": "CC1+2",
-        "label": "CC1+2",
-        "group": "eaccc7ab948dd75e",
-        "order": 3,
-        "width": "1",
-        "height": "1",
-        "passthru": true,
-        "decouple": false,
-        "topic": "topic",
-        "topicType": "msg",
-        "style": "",
-        "className": "",
-        "layout": "row-left-swapped",
-        "clickableArea": "switch",
-        "onvalue": "true",
-        "onvalueType": "bool",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "false",
-        "offvalueType": "bool",
-        "officon": "",
-        "offcolor": "",
-        "x": 920,
-        "y": 1040,
-        "wires": [
-            [
-                "8cae6036f22da9f4"
-            ]
-        ]
-    },
-    {
-        "id": "2b4ff4fa59a44d35",
-        "type": "ui-switch",
-        "z": "bad0d5e8ce8cf0c6",
-        "name": "CC3+4",
-        "label": "CC3+4",
-        "group": "eaccc7ab948dd75e",
-        "order": 4,
-        "width": "1",
-        "height": "1",
-        "passthru": true,
-        "decouple": false,
-        "topic": "topic",
-        "topicType": "msg",
-        "style": "",
-        "className": "",
-        "layout": "row-left-swapped",
-        "clickableArea": "switch",
-        "onvalue": "true",
-        "onvalueType": "bool",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "false",
-        "offvalueType": "bool",
-        "officon": "",
-        "offcolor": "",
-        "x": 920,
-        "y": 1100,
-        "wires": [
-            [
-                "2e518e487f779969"
-            ]
-        ]
-    },
-    {
-        "id": "e36dc28683e001da",
-        "type": "ui-switch",
-        "z": "bad0d5e8ce8cf0c6",
-        "name": "CC5",
-        "label": "CC5    ",
-        "group": "eaccc7ab948dd75e",
-        "order": 5,
-        "width": "1",
-        "height": "1",
-        "passthru": true,
-        "decouple": false,
-        "topic": "topic",
-        "topicType": "msg",
-        "style": "",
-        "className": "",
-        "layout": "row-left-swapped",
-        "clickableArea": "switch",
-        "onvalue": "true",
-        "onvalueType": "bool",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "false",
-        "offvalueType": "bool",
-        "officon": "",
-        "offcolor": "",
-        "x": 910,
-        "y": 1160,
-        "wires": [
-            [
-                "4ee0c134286ff892"
-            ]
-        ]
     },
     {
         "id": "96cb8343b8fd0ce3",
@@ -5525,73 +5059,6 @@
         "wires": []
     },
     {
-        "id": "b92ac0305ce340c7",
-        "type": "ui-dropdown",
-        "z": "bad0d5e8ce8cf0c6",
-        "group": "eaccc7ab948dd75e",
-        "name": "Selecteur",
-        "label": "Accu auto (Puissance)",
-        "tooltip": "",
-        "order": 1,
-        "width": "2",
-        "height": 1,
-        "passthru": false,
-        "multiple": false,
-        "chips": false,
-        "clearable": false,
-        "options": [
-            {
-                "label": "OFF",
-                "value": 0,
-                "type": "num"
-            },
-            {
-                "label": "max 1000",
-                "value": 1,
-                "type": "num"
-            },
-            {
-                "label": "max 2000",
-                "value": 2,
-                "type": "num"
-            },
-            {
-                "label": "max 3000",
-                "value": 3,
-                "type": "num"
-            },
-            {
-                "label": "max 4000",
-                "value": 4,
-                "type": "num"
-            },
-            {
-                "label": "max 5000",
-                "value": 5,
-                "type": "num"
-            },
-            {
-                "label": "max 6000",
-                "value": 6,
-                "type": "num"
-            }
-        ],
-        "payload": "",
-        "topic": "topic",
-        "topicType": "msg",
-        "className": "",
-        "typeIsComboBox": false,
-        "msgTrigger": "onChange",
-        "x": 260,
-        "y": 1080,
-        "wires": [
-            [
-                "b8d6859f2b211635",
-                "77f5b1aace962f01"
-            ]
-        ]
-    },
-    {
         "id": "573fd52c0b6fa059",
         "type": "inject",
         "z": "bad0d5e8ce8cf0c6",
@@ -5824,40 +5291,6 @@
         "wires": []
     },
     {
-        "id": "a934997089524ccd",
-        "type": "ui-switch",
-        "z": "bad0d5e8ce8cf0c6",
-        "name": "CLP Auto",
-        "label": "CLP Auto",
-        "group": "eaccc7ab948dd75e",
-        "order": 2,
-        "width": "1",
-        "height": "1",
-        "passthru": true,
-        "decouple": false,
-        "topic": "etat",
-        "topicType": "str",
-        "style": "",
-        "className": "",
-        "layout": "row-left-swapped",
-        "clickableArea": "switch",
-        "onvalue": "true",
-        "onvalueType": "bool",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "false",
-        "offvalueType": "bool",
-        "officon": "",
-        "offcolor": "",
-        "x": 120,
-        "y": 380,
-        "wires": [
-            [
-                "442cbbde33badcdb"
-            ]
-        ]
-    },
-    {
         "id": "442cbbde33badcdb",
         "type": "function",
         "z": "bad0d5e8ce8cf0c6",
@@ -5968,40 +5401,6 @@
         "wires": []
     },
     {
-        "id": "b7b3cd5655fcc504",
-        "type": "ui-switch",
-        "z": "bad0d5e8ce8cf0c6",
-        "name": "CC6",
-        "label": "CC6",
-        "group": "eaccc7ab948dd75e",
-        "order": 6,
-        "width": "1",
-        "height": "1",
-        "passthru": true,
-        "decouple": false,
-        "topic": "topic",
-        "topicType": "msg",
-        "style": "",
-        "className": "",
-        "layout": "row-left-swapped",
-        "clickableArea": "switch",
-        "onvalue": "true",
-        "onvalueType": "bool",
-        "onicon": "",
-        "oncolor": "",
-        "offvalue": "false",
-        "offvalueType": "bool",
-        "officon": "",
-        "offcolor": "",
-        "x": 910,
-        "y": 1220,
-        "wires": [
-            [
-                "6263cf468d4dfed8"
-            ]
-        ]
-    },
-    {
         "id": "77f5b1aace962f01",
         "type": "change",
         "z": "bad0d5e8ce8cf0c6",
@@ -6076,30 +5475,6 @@
         ]
     },
     {
-        "id": "8d35207dd25edb6d",
-        "type": "ui-template",
-        "z": "bad0d5e8ce8cf0c6",
-        "group": "eaccc7ab948dd75e",
-        "page": "",
-        "ui": "",
-        "name": "Messages",
-        "order": 7,
-        "width": "4",
-        "height": 2,
-        "head": "",
-        "format": "<div style=\"margin: 0 !important; padding: 0 !important; line-height: 1.2;\">\n    <strong>Messages :</strong>\n    <div v-html=\"msg.payload\" style=\"margin-top: 2px !important; padding: 0 !important;\"></div>\n</div>",
-        "storeOutMessages": true,
-        "passthru": true,
-        "resendOnRefresh": true,
-        "templateScope": "local",
-        "className": "",
-        "x": 1110,
-        "y": 1280,
-        "wires": [
-            []
-        ]
-    },
-    {
         "id": "38a37aad5b6c5b27",
         "type": "change",
         "z": "bad0d5e8ce8cf0c6",
@@ -6124,6 +5499,310 @@
             [
                 "785b6b92be692c44"
             ]
+        ]
+    },
+    {
+        "id": "b92ac0305ce340c7",
+        "type": "ui-dropdown",
+        "z": "bad0d5e8ce8cf0c6",
+        "group": "eaccc7ab948dd75e",
+        "name": "Selecteur",
+        "label": "Accu auto (Puissance)",
+        "tooltip": "",
+        "order": 1,
+        "width": "2",
+        "height": 1,
+        "passthru": false,
+        "multiple": false,
+        "options": [
+            {
+                "label": "OFF",
+                "value": 0,
+                "type": "num"
+            },
+            {
+                "label": "max 1000",
+                "value": 1,
+                "type": "num"
+            },
+            {
+                "label": "max 2000",
+                "value": 2,
+                "type": "num"
+            },
+            {
+                "label": "max 3000",
+                "value": 3,
+                "type": "num"
+            },
+            {
+                "label": "max 4000",
+                "value": 4,
+                "type": "num"
+            },
+            {
+                "label": "max 5000",
+                "value": 5,
+                "type": "num"
+            },
+            {
+                "label": "max 6000",
+                "value": 6,
+                "type": "num"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 260,
+        "y": 1080,
+        "wires": [
+            [
+                "b8d6859f2b211635",
+                "77f5b1aace962f01"
+            ]
+        ]
+    },
+    {
+        "id": "307c361b1568173d",
+        "type": "ui-switch",
+        "z": "bad0d5e8ce8cf0c6",
+        "name": "CLP (pompe logement)",
+        "label": "Pompe Logement (CLP)",
+        "group": "95506f33052e25ed",
+        "order": 9,
+        "width": "2",
+        "height": "1",
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 490,
+        "y": 320,
+        "wires": [
+            [
+                "f7a54ac6d13f0484"
+            ]
+        ]
+    },
+    {
+        "id": "346508db2fc96785",
+        "type": "ui-switch",
+        "z": "bad0d5e8ce8cf0c6",
+        "name": "CCP(pompe chaudière)",
+        "label": "Pompe Chaudière (CCL)",
+        "group": "95506f33052e25ed",
+        "order": 7,
+        "width": 2,
+        "height": "1",
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 310,
+        "y": 160,
+        "wires": [
+            [
+                "0af208023f4261b1"
+            ]
+        ]
+    },
+    {
+        "id": "bc6326746b4fa637",
+        "type": "ui-switch",
+        "z": "bad0d5e8ce8cf0c6",
+        "name": "CC1+2",
+        "label": "CC1+2",
+        "group": "eaccc7ab948dd75e",
+        "order": 3,
+        "width": "1",
+        "height": "1",
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 920,
+        "y": 1040,
+        "wires": [
+            [
+                "8cae6036f22da9f4"
+            ]
+        ]
+    },
+    {
+        "id": "2b4ff4fa59a44d35",
+        "type": "ui-switch",
+        "z": "bad0d5e8ce8cf0c6",
+        "name": "CC3+4",
+        "label": "CC3+4",
+        "group": "eaccc7ab948dd75e",
+        "order": 4,
+        "width": "1",
+        "height": "1",
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 920,
+        "y": 1100,
+        "wires": [
+            [
+                "2e518e487f779969"
+            ]
+        ]
+    },
+    {
+        "id": "e36dc28683e001da",
+        "type": "ui-switch",
+        "z": "bad0d5e8ce8cf0c6",
+        "name": "CC5",
+        "label": "CC5    ",
+        "group": "eaccc7ab948dd75e",
+        "order": 5,
+        "width": "1",
+        "height": "1",
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 910,
+        "y": 1160,
+        "wires": [
+            [
+                "4ee0c134286ff892"
+            ]
+        ]
+    },
+    {
+        "id": "a934997089524ccd",
+        "type": "ui-switch",
+        "z": "bad0d5e8ce8cf0c6",
+        "name": "CLP Auto",
+        "label": "CLP Auto",
+        "group": "eaccc7ab948dd75e",
+        "order": 2,
+        "width": "1",
+        "height": "1",
+        "passthru": true,
+        "topic": "etat",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 120,
+        "y": 380,
+        "wires": [
+            [
+                "442cbbde33badcdb"
+            ]
+        ]
+    },
+    {
+        "id": "b7b3cd5655fcc504",
+        "type": "ui-switch",
+        "z": "bad0d5e8ce8cf0c6",
+        "name": "CC6",
+        "label": "CC6",
+        "group": "eaccc7ab948dd75e",
+        "order": 6,
+        "width": "1",
+        "height": "1",
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 910,
+        "y": 1220,
+        "wires": [
+            [
+                "6263cf468d4dfed8"
+            ]
+        ]
+    },
+    {
+        "id": "8d35207dd25edb6d",
+        "type": "ui-template",
+        "z": "bad0d5e8ce8cf0c6",
+        "group": "eaccc7ab948dd75e",
+        "page": "",
+        "ui": "",
+        "name": "Messages",
+        "order": 7,
+        "width": "4",
+        "height": 2,
+        "head": "",
+        "format": "<div style=\"margin: 0 !important; padding: 0 !important; line-height: 1.2;\">\n    <strong>Messages :</strong>\n    <div v-html=\"msg.payload\" style=\"margin-top: 2px !important; padding: 0 !important;\"></div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1110,
+        "y": 1280,
+        "wires": [
+            []
         ]
     },
     {
@@ -6813,268 +6492,6 @@
         ]
     },
     {
-        "id": "a5a23a756f98e0f0",
-        "type": "ha-sensor",
-        "z": "e93be114ec7eee96",
-        "name": "TLD",
-        "entityConfig": "96a45e815f473778",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 750,
-        "y": 140,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "0f506fe1f2531350",
-        "type": "ha-sensor",
-        "z": "e93be114ec7eee96",
-        "name": "TLR",
-        "entityConfig": "9795ad6a276e4b41",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 750,
-        "y": 200,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "412d9186697f793e",
-        "type": "ha-sensor",
-        "z": "e93be114ec7eee96",
-        "name": "TCD",
-        "entityConfig": "0abbcff6aba02d30",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 750,
-        "y": 260,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "6555b47acd74e7b5",
-        "type": "ha-sensor",
-        "z": "e93be114ec7eee96",
-        "name": "TCR",
-        "entityConfig": "b2843d8bd06d6838",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 750,
-        "y": 320,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "a4d9a00c8834406b",
-        "type": "ha-sensor",
-        "z": "e93be114ec7eee96",
-        "name": "TAD",
-        "entityConfig": "523f866a941ced7a",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 750,
-        "y": 380,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "b26fda3e115daaf6",
-        "type": "ha-sensor",
-        "z": "e93be114ec7eee96",
-        "name": "TAR",
-        "entityConfig": "a62c4e513914fc49",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 750,
-        "y": 440,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "a7f0b867c4cbbb51",
-        "type": "ha-sensor",
-        "z": "e93be114ec7eee96",
-        "name": "TA1",
-        "entityConfig": "880f1fb308a18dfe",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 750,
-        "y": 500,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "e0a2a2006b905340",
-        "type": "ha-sensor",
-        "z": "e93be114ec7eee96",
-        "name": "TA2",
-        "entityConfig": "ef77d95385e8392d",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 750,
-        "y": 560,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "2a55175b402e3125",
-        "type": "server-state-changed",
-        "z": "e93be114ec7eee96",
-        "name": "HA/MCT/HL1t",
-        "server": "a5986c3613f86bbc",
-        "version": 6,
-        "outputs": 1,
-        "exposeAsEntityConfig": "",
-        "entities": {
-            "entity": [
-                "sensor.capteur_temperature_et_humidite_temperature"
-            ],
-            "substring": [],
-            "regex": []
-        },
-        "outputInitially": false,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
-        "outputOnlyOnStateChange": false,
-        "for": "0",
-        "forType": "num",
-        "forUnits": "minutes",
-        "ignorePrevStateNull": false,
-        "ignorePrevStateUnknown": false,
-        "ignorePrevStateUnavailable": false,
-        "ignoreCurrentStateUnknown": false,
-        "ignoreCurrentStateUnavailable": false,
-        "outputProperties": [
-            {
-                "property": "payload",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "entityState"
-            },
-            {
-                "property": "data",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "eventData"
-            },
-            {
-                "property": "topic",
-                "propertyType": "msg",
-                "value": "T. Intérieure",
-                "valueType": "str"
-            }
-        ],
-        "x": 130,
-        "y": 880,
-        "wires": [
-            [
-                "7b8e308668652734",
-                "69c88c7410f0e0fb"
-            ]
-        ]
-    },
-    {
-        "id": "7e06a53558a85bca",
-        "type": "server-state-changed",
-        "z": "e93be114ec7eee96",
-        "name": "HA/MCT/TLS",
-        "server": "a5986c3613f86bbc",
-        "version": 6,
-        "outputs": 1,
-        "exposeAsEntityConfig": "",
-        "entities": {
-            "entity": [
-                "sensor.mct_tls"
-            ],
-            "substring": [],
-            "regex": []
-        },
-        "outputInitially": false,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
-        "outputOnlyOnStateChange": false,
-        "for": "0",
-        "forType": "num",
-        "forUnits": "minutes",
-        "ignorePrevStateNull": false,
-        "ignorePrevStateUnknown": false,
-        "ignorePrevStateUnavailable": false,
-        "ignoreCurrentStateUnknown": false,
-        "ignoreCurrentStateUnavailable": false,
-        "outputProperties": [
-            {
-                "property": "payload",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "entityState"
-            },
-            {
-                "property": "data",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "eventData"
-            },
-            {
-                "property": "topic",
-                "propertyType": "msg",
-                "value": "T. Sol",
-                "valueType": "str"
-            }
-        ],
-        "x": 130,
-        "y": 940,
-        "wires": [
-            [
-                "7b8e308668652734",
-                "8a40e95477570f7b"
-            ]
-        ]
-    },
-    {
         "id": "ee2dad5c5e664093",
         "type": "comment",
         "z": "e93be114ec7eee96",
@@ -7144,130 +6561,6 @@
             [
                 "348ed6a7c9e08575"
             ]
-        ]
-    },
-    {
-        "id": "a091f4683b5c3e90",
-        "type": "ui-chart",
-        "z": "e93be114ec7eee96",
-        "group": "6003beaf3e655f88",
-        "name": "Chauffage",
-        "label": "",
-        "order": 3,
-        "chartType": "line",
-        "category": "topic",
-        "categoryType": "msg",
-        "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "{HH}:{mm}",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Température [°C]",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
-        "ymin": "10",
-        "ymax": "80",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "false",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "86400",
-        "removeOlderPoints": "",
-        "colors": [
-            "#ff0000",
-            "#ffa200",
-            "#00aaff",
-            "#44ff00",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": 8,
-        "height": "4",
-        "className": "",
-        "interpolation": "linear",
-        "x": 630,
-        "y": 100,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "7b8e308668652734",
-        "type": "ui-chart",
-        "z": "e93be114ec7eee96",
-        "group": "c842328fcbb96582",
-        "name": "T. environnement",
-        "label": "",
-        "order": 3,
-        "chartType": "line",
-        "category": "topic",
-        "categoryType": "msg",
-        "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "{HH}:{mm}",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Température [°C]",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
-        "ymin": "-10",
-        "ymax": "30",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "false",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "86400",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0075ff",
-            "#2ca02c",
-            "#cf9090",
-            "#217821",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": "8",
-        "height": "4",
-        "className": "",
-        "interpolation": "linear",
-        "x": 430,
-        "y": 900,
-        "wires": [
-            []
         ]
     },
     {
@@ -7466,32 +6759,226 @@
         "icon": "font-awesome/fa-filter"
     },
     {
-        "id": "813b082ae1f26a25",
+        "id": "6b96feefa1ba3501",
+        "type": "inject",
+        "z": "e93be114ec7eee96",
+        "name": "1000",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1000",
+        "payloadType": "num",
+        "x": 1010,
+        "y": 1360,
+        "wires": [
+            [
+                "eeeb26955325ad9d",
+                "d6488720c367bd8e",
+                "1e3162e31d127764"
+            ]
+        ]
+    },
+    {
+        "id": "dfe30066a4964c21",
+        "type": "inject",
+        "z": "e93be114ec7eee96",
+        "name": "-1000",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "-1000",
+        "payloadType": "num",
+        "x": 1010,
+        "y": 1400,
+        "wires": [
+            [
+                "eeeb26955325ad9d",
+                "d6488720c367bd8e",
+                "1e3162e31d127764"
+            ]
+        ]
+    },
+    {
+        "id": "1e3162e31d127764",
+        "type": "ui-gauge-linear",
+        "z": "e93be114ec7eee96",
+        "d": true,
+        "name": "T. Sol",
+        "group": "45f5ebcd30441960",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "min": "-4000",
+        "max": "4000",
+        "ticks": [
+            {
+                "value": "0",
+                "label": ""
+            }
+        ],
+        "colors": [
+            {
+                "size": 100,
+                "color": "rgb(0, 227, 0)"
+            }
+        ],
+        "zeroCrossColors": [
+            "#ff4c16",
+            "#00e300"
+        ],
+        "mode": "zeroCross",
+        "bar": "solid",
+        "minLabel": "",
+        "maxLabel": "",
+        "label": "Tempérarure Sol",
+        "icon": "wall-sconce-flat-variant",
+        "unit": "°C",
+        "dim": 0.2,
+        "property": "payload",
+        "decimals": "1",
+        "zeros": true,
+        "myclass": "",
+        "x": 1190,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "8a40e95477570f7b",
+        "type": "function",
+        "z": "e93be114ec7eee96",
+        "name": "si 0 > Err",
+        "func": "if (msg.payload == 0) return msg.payload = \"Err.\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 940,
+        "wires": [
+            [
+                "75f3eaa8a84034ed"
+            ]
+        ]
+    },
+    {
+        "id": "a88af2e83577e1ab",
+        "type": "link out",
+        "z": "e93be114ec7eee96",
+        "name": "Vers réseau",
+        "mode": "link",
+        "links": [
+            "c96b4e896e6f8078"
+        ],
+        "x": 675,
+        "y": 1120,
+        "wires": []
+    },
+    {
+        "id": "7ea715eb423857b3",
+        "type": "link out",
+        "z": "e93be114ec7eee96",
+        "name": "TA",
+        "mode": "link",
+        "links": [
+            "42b21b4d9572bd0d"
+        ],
+        "x": 455,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "63c86c6e3d888779",
+        "type": "link out",
+        "z": "e93be114ec7eee96",
+        "name": "Energie solaire",
+        "mode": "link",
+        "links": [],
+        "x": 675,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "5a2eb6df33c2d8c3",
+        "type": "link in",
+        "z": "e93be114ec7eee96",
+        "name": "corps de chauffe",
+        "links": [
+            "6a0debb8bb24c503"
+        ],
+        "x": 325,
+        "y": 1020,
+        "wires": [
+            [
+                "0a69a079815d92a0",
+                "a04b9bb46c88aedd",
+                "6ae5dc6ec2dd7cbc"
+            ]
+        ]
+    },
+    {
+        "id": "a04b9bb46c88aedd",
+        "type": "debug",
+        "z": "e93be114ec7eee96",
+        "name": "debug 23",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 980,
+        "wires": []
+    },
+    {
+        "id": "93c17dbfc7ef7232",
+        "type": "link out",
+        "z": "e93be114ec7eee96",
+        "name": "TA2",
+        "mode": "link",
+        "links": [
+            "a7ab4614ba72d791"
+        ],
+        "x": 315,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "a091f4683b5c3e90",
         "type": "ui-chart",
         "z": "e93be114ec7eee96",
-        "group": "51713a7681769857",
-        "name": "Accumulateur",
+        "group": "6003beaf3e655f88",
+        "name": "Chauffage",
         "label": "",
         "order": 3,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
-        "xAxisLabel": "",
         "xAxisProperty": "",
         "xAxisPropertyType": "timestamp",
         "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "{HH}:{mm}",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Température [°C]",
         "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
         "ymin": "10",
         "ymax": "80",
-        "bins": 10,
         "action": "append",
-        "stackSeries": false,
         "pointShape": "false",
         "pointRadius": 4,
         "showLegend": true,
@@ -7509,82 +6996,101 @@
             "#9467bd",
             "#c5b0d5"
         ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": "8",
+        "width": 8,
         "height": "4",
         "className": "",
-        "interpolation": "linear",
-        "x": 640,
-        "y": 600,
+        "x": 630,
+        "y": 100,
         "wires": [
             []
         ]
     },
     {
-        "id": "9fda38105dc569a3",
-        "type": "server-state-changed",
+        "id": "7b8e308668652734",
+        "type": "ui-chart",
         "z": "e93be114ec7eee96",
-        "name": "HA/SoledgeLan/VersRéseau",
-        "server": "a5986c3613f86bbc",
-        "version": 6,
-        "outputs": 1,
-        "exposeAsEntityConfig": "",
-        "entities": {
-            "entity": [
-                "sensor.solaredge_lan_m1_ac_power"
-            ],
-            "substring": [],
-            "regex": []
-        },
-        "outputInitially": false,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
-        "outputOnlyOnStateChange": false,
-        "for": "0",
-        "forType": "num",
-        "forUnits": "minutes",
-        "ignorePrevStateNull": false,
-        "ignorePrevStateUnknown": false,
-        "ignorePrevStateUnavailable": false,
-        "ignoreCurrentStateUnknown": false,
-        "ignoreCurrentStateUnavailable": false,
-        "outputProperties": [
-            {
-                "property": "payload",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "entityState"
-            },
-            {
-                "property": "data",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "eventData"
-            },
-            {
-                "property": "topic",
-                "propertyType": "msg",
-                "value": "Electricité vers réseau",
-                "valueType": "str"
-            }
+        "group": "c842328fcbb96582",
+        "name": "T. environnement",
+        "label": "",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "yAxisProperty": "payload",
+        "ymin": "-10",
+        "ymax": "30",
+        "action": "append",
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0075ff",
+            "#2ca02c",
+            "#cf9090",
+            "#217821",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
         ],
-        "x": 180,
-        "y": 1060,
+        "width": "8",
+        "height": "4",
+        "className": "",
+        "x": 430,
+        "y": 900,
         "wires": [
-            [
-                "0a69a079815d92a0",
-                "d790ea85e1b22aa9",
-                "a88af2e83577e1ab"
-            ]
+            []
+        ]
+    },
+    {
+        "id": "813b082ae1f26a25",
+        "type": "ui-chart",
+        "z": "e93be114ec7eee96",
+        "group": "51713a7681769857",
+        "name": "Accumulateur",
+        "label": "",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "yAxisProperty": "payload",
+        "ymin": "10",
+        "ymax": "80",
+        "action": "append",
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#ff0000",
+            "#ffa200",
+            "#00aaff",
+            "#44ff00",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "width": "8",
+        "height": "4",
+        "className": "",
+        "x": 640,
+        "y": 600,
+        "wires": [
+            []
         ]
     },
     {
@@ -7598,22 +7104,13 @@
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
-        "xAxisLabel": "",
         "xAxisProperty": "",
         "xAxisPropertyType": "timestamp",
         "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "{HH}:{mm}",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Puissance [W]",
         "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
         "ymin": "-5000",
         "ymax": "8500",
-        "bins": 10,
         "action": "append",
-        "stackSeries": false,
         "pointShape": "false",
         "pointRadius": 4,
         "showLegend": true,
@@ -7631,18 +7128,9 @@
             "#9467bd",
             "#c5b0d5"
         ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
         "width": 10,
         "height": "5",
         "className": "",
-        "interpolation": "linear",
         "x": 720,
         "y": 1080,
         "wires": [
@@ -7656,14 +7144,11 @@
         "name": "Vers réseau",
         "group": "bacaa95877a7dfb6",
         "order": 1,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
         "units": "W",
         "icon": "transmission-tower-import",
         "prefix": "",
@@ -7737,60 +7222,6 @@
         ]
     },
     {
-        "id": "6b96feefa1ba3501",
-        "type": "inject",
-        "z": "e93be114ec7eee96",
-        "name": "1000",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "1000",
-        "payloadType": "num",
-        "x": 1010,
-        "y": 1360,
-        "wires": [
-            [
-                "eeeb26955325ad9d",
-                "d6488720c367bd8e",
-                "1e3162e31d127764"
-            ]
-        ]
-    },
-    {
-        "id": "dfe30066a4964c21",
-        "type": "inject",
-        "z": "e93be114ec7eee96",
-        "name": "-1000",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "-1000",
-        "payloadType": "num",
-        "x": 1010,
-        "y": 1400,
-        "wires": [
-            [
-                "eeeb26955325ad9d",
-                "d6488720c367bd8e",
-                "1e3162e31d127764"
-            ]
-        ]
-    },
-    {
         "id": "d6488720c367bd8e",
         "type": "ui-gauge",
         "z": "e93be114ec7eee96",
@@ -7831,64 +7262,17 @@
         ]
     },
     {
-        "id": "1e3162e31d127764",
-        "type": "ui-gauge-linear",
-        "z": "e93be114ec7eee96",
-        "name": "T. Sol",
-        "group": "45f5ebcd30441960",
-        "order": 5,
-        "width": 0,
-        "height": 0,
-        "min": "-4000",
-        "max": "4000",
-        "ticks": [
-            {
-                "value": "0",
-                "label": ""
-            }
-        ],
-        "colors": [
-            {
-                "size": 100,
-                "color": "rgb(0, 227, 0)"
-            }
-        ],
-        "zeroCrossColors": [
-            "#ff4c16",
-            "#00e300"
-        ],
-        "mode": "zeroCross",
-        "bar": "solid",
-        "minLabel": "",
-        "maxLabel": "",
-        "label": "Tempérarure Sol",
-        "icon": "wall-sconce-flat-variant",
-        "unit": "°C",
-        "dim": 0.2,
-        "property": "payload",
-        "decimals": "1",
-        "zeros": true,
-        "myclass": "",
-        "x": 1190,
-        "y": 1320,
-        "wires": []
-    },
-    {
         "id": "1a1f6341c1211867",
         "type": "ui-gauge",
         "z": "e93be114ec7eee96",
         "name": "TLD",
         "group": "6003beaf3e655f88",
         "order": 4,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "",
         "icon": "heating-coil",
         "prefix": "",
@@ -7934,15 +7318,11 @@
         "name": "TLR",
         "group": "6003beaf3e655f88",
         "order": 5,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "",
         "icon": "heating-coil",
         "prefix": "",
@@ -7990,15 +7370,11 @@
         "name": "TCD",
         "group": "6003beaf3e655f88",
         "order": 1,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "",
         "icon": "fireplace",
         "prefix": "",
@@ -8046,15 +7422,11 @@
         "name": "TCR",
         "group": "6003beaf3e655f88",
         "order": 2,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "",
         "icon": "fireplace",
         "prefix": "",
@@ -8102,15 +7474,11 @@
         "name": "TAD",
         "group": "51713a7681769857",
         "order": 1,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "TAD (C>A)",
         "icon": "",
         "prefix": "",
@@ -8158,15 +7526,11 @@
         "name": "TAR",
         "group": "51713a7681769857",
         "order": 2,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "TAR (A>C)",
         "icon": "",
         "prefix": "",
@@ -8214,15 +7578,11 @@
         "name": "TA1",
         "group": "51713a7681769857",
         "order": 4,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "TA1",
         "icon": "",
         "prefix": "",
@@ -8270,15 +7630,11 @@
         "name": "TA2",
         "group": "51713a7681769857",
         "order": 5,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "TA2",
         "icon": "",
         "prefix": "",
@@ -8326,15 +7682,11 @@
         "name": "T. Ext.",
         "group": "c842328fcbb96582",
         "order": 2,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "",
         "icon": "forest",
         "prefix": "",
@@ -8374,15 +7726,11 @@
         "name": "T. Int.",
         "group": "c842328fcbb96582",
         "order": 1,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "",
         "icon": "thermometer",
         "prefix": "",
@@ -8422,15 +7770,11 @@
         "name": "T. Sol.",
         "group": "c842328fcbb96582",
         "order": 4,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "",
         "icon": "wall-sconce-flat-variant",
         "prefix": "",
@@ -8464,41 +7808,17 @@
         ]
     },
     {
-        "id": "8a40e95477570f7b",
-        "type": "function",
-        "z": "e93be114ec7eee96",
-        "name": "si 0 > Err",
-        "func": "if (msg.payload == 0) return msg.payload = \"Err.\";\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 420,
-        "y": 940,
-        "wires": [
-            [
-                "75f3eaa8a84034ed"
-            ]
-        ]
-    },
-    {
         "id": "7ed972c1b797a0e0",
         "type": "ui-gauge",
         "z": "e93be114ec7eee96",
         "name": "TEE",
         "group": "c842328fcbb96582",
         "order": 5,
-        "value": "payload",
-        "valueType": "msg",
         "width": "2",
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "needle",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "",
         "icon": "water_drop",
         "prefix": "",
@@ -8528,39 +7848,421 @@
         "x": 430,
         "y": 660,
         "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5fbc42cea8a2340b",
+        "type": "ui-gauge",
+        "z": "e93be114ec7eee96",
+        "name": "Energie solaire",
+        "group": "bacaa95877a7dfb6",
+        "order": 3,
+        "width": "2",
+        "height": "2",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "",
+        "units": "W",
+        "icon": "mdiSunWirelessOutline ",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ffa500",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "8500",
+        "sizeThickness": "0",
+        "sizeGap": "0",
+        "sizeKeyThickness": "20",
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 740,
+        "y": 1200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6ae5dc6ec2dd7cbc",
+        "type": "api-call-service",
+        "z": "e93be114ec7eee96",
+        "name": "Corps de chauffe",
+        "server": "a5986c3613f86bbc",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_number.cdcaccu"
+        ],
+        "labelId": [],
+        "data": "{\"value\": {{payload}}}",
+        "dataType": "json",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_number",
+        "service": "set_value",
+        "x": 750,
+        "y": 980,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2a55175b402e3125",
+        "type": "server-state-changed",
+        "z": "e93be114ec7eee96",
+        "name": "HA/MCT/HL1t",
+        "server": "a5986c3613f86bbc",
+        "version": 6,
+        "outputs": 1,
+        "exposeAsEntityConfig": "",
+        "entities": {
+            "entity": [
+                "sensor.mct_hl1t"
+            ],
+            "substring": [],
+            "regex": []
+        },
+        "outputInitially": false,
+        "stateType": "str",
+        "ifState": "",
+        "ifStateType": "str",
+        "ifStateOperator": "is",
+        "outputOnlyOnStateChange": false,
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "ignorePrevStateNull": false,
+        "ignorePrevStateUnknown": false,
+        "ignorePrevStateUnavailable": false,
+        "ignoreCurrentStateUnknown": false,
+        "ignoreCurrentStateUnavailable": false,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "eventData"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "T. Intérieure",
+                "valueType": "str"
+            }
+        ],
+        "entityId": [],
+        "x": 130,
+        "y": 880,
+        "wires": [
             [
-                "949392d21a99a5f1"
+                "7b8e308668652734",
+                "69c88c7410f0e0fb"
             ]
         ]
     },
     {
-        "id": "a88af2e83577e1ab",
-        "type": "link out",
+        "id": "7e06a53558a85bca",
+        "type": "server-state-changed",
         "z": "e93be114ec7eee96",
-        "name": "Vers réseau",
-        "mode": "link",
-        "links": [
-            "c96b4e896e6f8078"
+        "name": "HA/MCT/TLS",
+        "server": "a5986c3613f86bbc",
+        "version": 6,
+        "outputs": 1,
+        "exposeAsEntityConfig": "",
+        "entities": {
+            "entity": [
+                "sensor.mct_tls"
+            ],
+            "substring": [],
+            "regex": []
+        },
+        "outputInitially": false,
+        "stateType": "str",
+        "ifState": "",
+        "ifStateType": "str",
+        "ifStateOperator": "is",
+        "outputOnlyOnStateChange": false,
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "ignorePrevStateNull": false,
+        "ignorePrevStateUnknown": false,
+        "ignorePrevStateUnavailable": false,
+        "ignoreCurrentStateUnknown": false,
+        "ignoreCurrentStateUnavailable": false,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "eventData"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "T. Sol",
+                "valueType": "str"
+            }
         ],
-        "x": 675,
-        "y": 1120,
-        "wires": []
+        "entityId": [],
+        "x": 130,
+        "y": 940,
+        "wires": [
+            [
+                "7b8e308668652734",
+                "8a40e95477570f7b"
+            ]
+        ]
     },
     {
-        "id": "7ea715eb423857b3",
-        "type": "link out",
+        "id": "9fda38105dc569a3",
+        "type": "server-state-changed",
         "z": "e93be114ec7eee96",
-        "name": "TA",
-        "mode": "link",
-        "links": [
-            "42b21b4d9572bd0d"
+        "name": "HA/SoledgeLan/VersRéseau",
+        "server": "a5986c3613f86bbc",
+        "version": 6,
+        "outputs": 1,
+        "exposeAsEntityConfig": "",
+        "entities": {
+            "entity": [
+                "sensor.solaredge_lan_m1_ac_power"
+            ],
+            "substring": [],
+            "regex": []
+        },
+        "outputInitially": false,
+        "stateType": "str",
+        "ifState": "",
+        "ifStateType": "str",
+        "ifStateOperator": "is",
+        "outputOnlyOnStateChange": false,
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "ignorePrevStateNull": false,
+        "ignorePrevStateUnknown": false,
+        "ignorePrevStateUnavailable": false,
+        "ignoreCurrentStateUnknown": false,
+        "ignoreCurrentStateUnavailable": false,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "eventData"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "Electricité vers réseau",
+                "valueType": "str"
+            }
         ],
-        "x": 455,
-        "y": 620,
-        "wires": []
+        "entityId": [],
+        "x": 180,
+        "y": 1060,
+        "wires": [
+            [
+                "0a69a079815d92a0",
+                "d790ea85e1b22aa9",
+                "a88af2e83577e1ab"
+            ]
+        ]
     },
     {
-        "id": "8ba969ec0b7395a3",
+        "id": "a5a23a756f98e0f0",
+        "type": "ha-sensor",
+        "z": "e93be114ec7eee96",
+        "name": "TLD",
+        "entityConfig": "96a45e815f473778",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "available": "true",
+        "availableType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 750,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0f506fe1f2531350",
+        "type": "ha-sensor",
+        "z": "e93be114ec7eee96",
+        "name": "TLR",
+        "entityConfig": "9795ad6a276e4b41",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "available": "true",
+        "availableType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 750,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "412d9186697f793e",
+        "type": "ha-sensor",
+        "z": "e93be114ec7eee96",
+        "name": "TCD",
+        "entityConfig": "0abbcff6aba02d30",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "available": "true",
+        "availableType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 750,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6555b47acd74e7b5",
+        "type": "ha-sensor",
+        "z": "e93be114ec7eee96",
+        "name": "TCR",
+        "entityConfig": "b2843d8bd06d6838",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "available": "true",
+        "availableType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 750,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a4d9a00c8834406b",
+        "type": "ha-sensor",
+        "z": "e93be114ec7eee96",
+        "name": "TAD",
+        "entityConfig": "523f866a941ced7a",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "available": "true",
+        "availableType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 750,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b26fda3e115daaf6",
+        "type": "ha-sensor",
+        "z": "e93be114ec7eee96",
+        "name": "TAR",
+        "entityConfig": "a62c4e513914fc49",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "available": "true",
+        "availableType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 750,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a7f0b867c4cbbb51",
+        "type": "ha-sensor",
+        "z": "e93be114ec7eee96",
+        "name": "TA1",
+        "entityConfig": "880f1fb308a18dfe",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "available": "true",
+        "availableType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 750,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e0a2a2006b905340",
+        "type": "ha-sensor",
+        "z": "e93be114ec7eee96",
+        "name": "TA2",
+        "entityConfig": "ef77d95385e8392d",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "available": "true",
+        "availableType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 750,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "99fce44f229190c4",
         "type": "server-state-changed",
         "z": "e93be114ec7eee96",
         "name": "HA/SoledgeLan/EnergieSolaire",
@@ -8609,146 +8311,16 @@
                 "valueType": "str"
             }
         ],
+        "entityId": [],
         "x": 190,
         "y": 1120,
         "wires": [
             [
-                "63c86c6e3d888779",
                 "0a69a079815d92a0",
+                "63c86c6e3d888779",
                 "5fbc42cea8a2340b"
             ]
         ]
-    },
-    {
-        "id": "63c86c6e3d888779",
-        "type": "link out",
-        "z": "e93be114ec7eee96",
-        "name": "Energie solaire",
-        "mode": "link",
-        "links": [],
-        "x": 675,
-        "y": 1160,
-        "wires": []
-    },
-    {
-        "id": "5fbc42cea8a2340b",
-        "type": "ui-gauge",
-        "z": "e93be114ec7eee96",
-        "name": "Energie solaire",
-        "group": "bacaa95877a7dfb6",
-        "order": 3,
-        "value": "payload",
-        "valueType": "msg",
-        "width": "2",
-        "height": "2",
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "",
-        "alwaysShowTitle": false,
-        "units": "W",
-        "icon": "mdiSunWirelessOutline ",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#ffa500",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": "0",
-        "max": "8500",
-        "sizeThickness": "0",
-        "sizeGap": "0",
-        "sizeKeyThickness": "20",
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 740,
-        "y": 1200,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "5a2eb6df33c2d8c3",
-        "type": "link in",
-        "z": "e93be114ec7eee96",
-        "name": "corps de chauffe",
-        "links": [
-            "6a0debb8bb24c503"
-        ],
-        "x": 325,
-        "y": 1020,
-        "wires": [
-            [
-                "0a69a079815d92a0",
-                "a04b9bb46c88aedd",
-                "6ae5dc6ec2dd7cbc"
-            ]
-        ]
-    },
-    {
-        "id": "a04b9bb46c88aedd",
-        "type": "debug",
-        "z": "e93be114ec7eee96",
-        "name": "debug 23",
-        "active": false,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 560,
-        "y": 980,
-        "wires": []
-    },
-    {
-        "id": "6ae5dc6ec2dd7cbc",
-        "type": "api-call-service",
-        "z": "e93be114ec7eee96",
-        "name": "Corps de chauffe",
-        "server": "a5986c3613f86bbc",
-        "version": 7,
-        "debugenabled": false,
-        "action": "input_number.set_value",
-        "floorId": [],
-        "areaId": [],
-        "deviceId": [],
-        "entityId": [
-            "input_number.cdcaccu"
-        ],
-        "labelId": [],
-        "data": "{\"value\": {{payload}}}",
-        "dataType": "json",
-        "mergeContext": "",
-        "mustacheAltTags": false,
-        "outputProperties": [],
-        "queue": "none",
-        "blockInputOverrides": true,
-        "domain": "input_number",
-        "service": "set_value",
-        "x": 750,
-        "y": 980,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "93c17dbfc7ef7232",
-        "type": "link out",
-        "z": "e93be114ec7eee96",
-        "name": "TA2",
-        "mode": "link",
-        "links": [
-            "a7ab4614ba72d791"
-        ],
-        "x": 315,
-        "y": 620,
-        "wires": []
     },
     {
         "id": "85273cd58002e3bb",
@@ -9696,46 +9268,6 @@
         "wires": []
     },
     {
-        "id": "abad97d67404ecc4",
-        "type": "ha-sensor",
-        "z": "3e956768f5245111",
-        "name": "CLY",
-        "entityConfig": "9a43012384bbadb9",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 710,
-        "y": 460,
-        "wires": [
-            [
-                "f1e361a0446d1d25"
-            ]
-        ]
-    },
-    {
-        "id": "02ccb24887f49a6d",
-        "type": "ha-sensor",
-        "z": "3e956768f5245111",
-        "name": "CCY",
-        "entityConfig": "20c5e4ed7e69d462",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 710,
-        "y": 120,
-        "wires": [
-            [
-                "de9a300b5c52cb12"
-            ]
-        ]
-    },
-    {
         "id": "7c5d67fed9a4b7cb",
         "type": "link in",
         "z": "3e956768f5245111",
@@ -9768,32 +9300,6 @@
                 "85273cd58002e3bb",
                 "a30e7dd0e62c81bb"
             ]
-        ]
-    },
-    {
-        "id": "c1534d3296bfab41",
-        "type": "ui-table",
-        "z": "3e956768f5245111",
-        "group": "45f5ebcd30441960",
-        "name": "",
-        "label": "",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "maxrows": "10",
-        "passthru": false,
-        "autocols": true,
-        "showSearch": false,
-        "deselect": true,
-        "selectionType": "none",
-        "columns": [],
-        "mobileBreakpoint": "sm",
-        "mobileBreakpointType": "defaults",
-        "action": "append",
-        "x": 690,
-        "y": 320,
-        "wires": [
-            []
         ]
     },
     {
@@ -9884,44 +9390,6 @@
         ]
     },
     {
-        "id": "c461eb7e369247bd",
-        "type": "ui-button-group",
-        "z": "3e956768f5245111",
-        "name": "qqq",
-        "group": "99f0023e00974b68",
-        "order": 1,
-        "width": 6,
-        "height": 1,
-        "label": "qqq",
-        "className": "",
-        "rounded": true,
-        "useThemeColors": false,
-        "passthru": true,
-        "options": [
-            {
-                "label": "on",
-                "icon": "",
-                "value": "aaa",
-                "valueType": "str",
-                "color": "#0432ff"
-            },
-            {
-                "label": "STOP",
-                "icon": "",
-                "value": "false",
-                "valueType": "bool",
-                "color": "#ffffff"
-            }
-        ],
-        "topic": "topic",
-        "topicType": "msg",
-        "x": 1110,
-        "y": 220,
-        "wires": [
-            []
-        ]
-    },
-    {
         "id": "abb514233cf67bd1",
         "type": "inject",
         "z": "3e956768f5245111",
@@ -9972,30 +9440,6 @@
         ]
     },
     {
-        "id": "24b6ad360ca1f959",
-        "type": "ui-text",
-        "z": "3e956768f5245111",
-        "group": "95506f33052e25ed",
-        "order": 6,
-        "width": 2,
-        "height": "1",
-        "name": "last change",
-        "label": "Dernier changement",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 470,
-        "y": 220,
-        "wires": []
-    },
-    {
         "id": "12ba4ebe15975791",
         "type": "function",
         "z": "3e956768f5245111",
@@ -10014,30 +9458,6 @@
                 "24b6ad360ca1f959"
             ]
         ]
-    },
-    {
-        "id": "aa9f1a8239860cb0",
-        "type": "ui-text",
-        "z": "3e956768f5245111",
-        "group": "95506f33052e25ed",
-        "order": 8,
-        "width": 2,
-        "height": "1",
-        "name": "last change",
-        "label": "Dernier changement",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 490,
-        "y": 560,
-        "wires": []
     },
     {
         "id": "359a2f88c5edc367",
@@ -10060,21 +9480,186 @@
         ]
     },
     {
+        "id": "7c76e739d9c05e31",
+        "type": "inject",
+        "z": "3e956768f5245111",
+        "name": "30'' pulse",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 510,
+        "y": 360,
+        "wires": [
+            [
+                "88bb9e30a9a75cc5"
+            ]
+        ]
+    },
+    {
+        "id": "c461eb7e369247bd",
+        "type": "ui-button-group",
+        "z": "3e956768f5245111",
+        "name": "qqq",
+        "group": "99f0023e00974b68",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "label": "qqq",
+        "rounded": true,
+        "useThemeColors": false,
+        "passthru": true,
+        "options": [
+            {
+                "label": "on",
+                "icon": "",
+                "value": "aaa",
+                "valueType": "str",
+                "color": "#0432ff"
+            },
+            {
+                "label": "STOP",
+                "icon": "",
+                "value": "false",
+                "valueType": "bool",
+                "color": "#ffffff"
+            }
+        ],
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 1110,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "24b6ad360ca1f959",
+        "type": "ui-text",
+        "z": "3e956768f5245111",
+        "group": "95506f33052e25ed",
+        "order": 6,
+        "width": 2,
+        "height": "1",
+        "name": "last change",
+        "label": "Dernier changement",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 470,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "aa9f1a8239860cb0",
+        "type": "ui-text",
+        "z": "3e956768f5245111",
+        "group": "95506f33052e25ed",
+        "order": 8,
+        "width": 2,
+        "height": "1",
+        "name": "last change",
+        "label": "Dernier changement",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "className": "",
+        "x": 490,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "c1534d3296bfab41",
+        "type": "ui-table",
+        "z": "3e956768f5245111",
+        "group": "45f5ebcd30441960",
+        "name": "",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "maxrows": "10",
+        "passthru": false,
+        "autocols": true,
+        "selectionType": "none",
+        "columns": [],
+        "x": 690,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d2f065be36b6e16a",
+        "type": "ui-chart",
+        "z": "3e956768f5245111",
+        "group": "95506f33052e25ed",
+        "name": "Vannes",
+        "label": "",
+        "order": 5,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "yAxisProperty": "payload",
+        "ymin": "0",
+        "ymax": "100",
+        "action": "append",
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "2",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#ea5353",
+            "#5cd65c",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "width": "4",
+        "height": "3",
+        "className": "",
+        "x": 900,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
         "id": "31115d17025adee2",
         "type": "ui-gauge",
         "z": "3e956768f5245111",
         "name": "CCY",
         "group": "95506f33052e25ed",
         "order": 1,
-        "value": "payload",
-        "valueType": "msg",
         "width": 2,
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "rounded",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "%",
         "icon": "",
         "prefix": "",
@@ -10120,15 +9705,11 @@
         "name": "CLY",
         "group": "95506f33052e25ed",
         "order": 3,
-        "value": "payload",
-        "valueType": "msg",
         "width": 2,
         "height": "2",
         "gtype": "gauge-half",
         "gstyle": "rounded",
         "title": "",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
         "units": "%",
         "icon": "",
         "prefix": "",
@@ -10168,89 +9749,42 @@
         ]
     },
     {
-        "id": "d2f065be36b6e16a",
-        "type": "ui-chart",
+        "id": "abad97d67404ecc4",
+        "type": "ha-sensor",
         "z": "3e956768f5245111",
-        "group": "95506f33052e25ed",
-        "name": "Vannes",
-        "label": "",
-        "order": 5,
-        "chartType": "line",
-        "category": "topic",
-        "categoryType": "msg",
-        "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "{HH}:{mm}",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
-        "ymin": "0",
-        "ymax": "100",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "false",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": "2",
-        "removeOlderUnit": "3600",
-        "removeOlderPoints": "",
-        "colors": [
-            "#ea5353",
-            "#5cd65c",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": "4",
-        "height": "3",
-        "className": "",
-        "interpolation": "step",
-        "x": 900,
-        "y": 380,
+        "name": "CLY",
+        "entityConfig": "9a43012384bbadb9",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 710,
+        "y": 460,
         "wires": [
-            []
+            [
+                "f1e361a0446d1d25"
+            ]
         ]
     },
     {
-        "id": "7c76e739d9c05e31",
-        "type": "inject",
+        "id": "02ccb24887f49a6d",
+        "type": "ha-sensor",
         "z": "3e956768f5245111",
-        "name": "30'' pulse",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "30",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "true",
-        "payloadType": "bool",
-        "x": 510,
-        "y": 360,
+        "name": "CCY",
+        "entityConfig": "20c5e4ed7e69d462",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 710,
+        "y": 120,
         "wires": [
             [
-                "88bb9e30a9a75cc5"
+                "de9a300b5c52cb12"
             ]
         ]
     },
@@ -11406,24 +10940,6 @@
         ]
     },
     {
-        "id": "2872b980c2bf2476",
-        "type": "shutdown",
-        "z": "1cbfa6c610f9a210",
-        "name": "",
-        "x": 340,
-        "y": 620,
-        "wires": []
-    },
-    {
-        "id": "691464965711c8d4",
-        "type": "restart",
-        "z": "1cbfa6c610f9a210",
-        "name": "",
-        "x": 330,
-        "y": 660,
-        "wires": []
-    },
-    {
         "id": "5e87d797b2fffefb",
         "type": "OS",
         "z": "1cbfa6c610f9a210",
@@ -11512,6 +11028,24 @@
                 "e623245db17448cb"
             ]
         ]
+    },
+    {
+        "id": "2872b980c2bf2476",
+        "type": "shutdown",
+        "z": "1cbfa6c610f9a210",
+        "name": "",
+        "x": 340,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "691464965711c8d4",
+        "type": "restart",
+        "z": "1cbfa6c610f9a210",
+        "name": "",
+        "x": 330,
+        "y": 660,
+        "wires": []
     },
     {
         "id": "e52ebd6896361d41",
@@ -11720,46 +11254,6 @@
         ]
     },
     {
-        "id": "911a8dc2df685c10",
-        "type": "openweathermap",
-        "z": "0fba407004275a36",
-        "d": true,
-        "name": "",
-        "wtype": "current",
-        "lon": "",
-        "lat": "",
-        "city": "Les Genevez",
-        "country": "Switzerland",
-        "language": "fr",
-        "x": 290,
-        "y": 320,
-        "wires": [
-            [
-                "76907eb2ea45ef34"
-            ]
-        ]
-    },
-    {
-        "id": "fc41f428b7e53ef0",
-        "type": "openweathermap in",
-        "z": "0fba407004275a36",
-        "d": true,
-        "name": "",
-        "wtype": "current",
-        "lon": "",
-        "lat": "",
-        "city": "Les Genevez",
-        "country": "Switzerland",
-        "language": "fr",
-        "x": 290,
-        "y": 360,
-        "wires": [
-            [
-                "76907eb2ea45ef34"
-            ]
-        ]
-    },
-    {
         "id": "9fe4be61ee872268",
         "type": "ui_ui_control",
         "z": "0fba407004275a36",
@@ -11771,63 +11265,6 @@
             [
                 "e52ebd6896361d41"
             ]
-        ]
-    },
-    {
-        "id": "c55778a44510b3f4",
-        "type": "ha-switch",
-        "z": "0fba407004275a36",
-        "d": true,
-        "name": "s 2",
-        "version": 0,
-        "debugenabled": false,
-        "inputs": 0,
-        "outputs": 2,
-        "entityConfig": "b895c8447c24bf3d",
-        "enableInput": false,
-        "outputOnStateChange": true,
-        "outputProperties": [
-            {
-                "property": "outputType",
-                "propertyType": "msg",
-                "value": "state change",
-                "valueType": "str"
-            },
-            {
-                "property": "payload",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "entityState"
-            }
-        ],
-        "x": 370,
-        "y": 980,
-        "wires": [
-            [
-                "79a262ddb72d11c4"
-            ],
-            [
-                "4994a8efe0c21aa0"
-            ]
-        ]
-    },
-    {
-        "id": "8687a0a93a8240d0",
-        "type": "ha-sensor",
-        "z": "0fba407004275a36",
-        "d": true,
-        "name": "hr",
-        "entityConfig": "c8b43f2e06c4ab65",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 350,
-        "y": 1100,
-        "wires": [
-            []
         ]
     },
     {
@@ -11941,25 +11378,6 @@
         ]
     },
     {
-        "id": "bc171953c9cd278e",
-        "type": "ha-sensor",
-        "z": "0fba407004275a36",
-        "d": true,
-        "name": "nb",
-        "entityConfig": "c8b43f2e06c4ab65",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 350,
-        "y": 1160,
-        "wires": [
-            []
-        ]
-    },
-    {
         "id": "91143cf8ea1c4e30",
         "type": "inject",
         "z": "0fba407004275a36",
@@ -12008,63 +11426,6 @@
         "wires": [
             [
                 "bc171953c9cd278e"
-            ]
-        ]
-    },
-    {
-        "id": "071cb517b907c195",
-        "type": "ha-binary-sensor",
-        "z": "0fba407004275a36",
-        "d": true,
-        "name": "bin",
-        "entityConfig": "4e375c64d933c529",
-        "version": 0,
-        "state": "payload",
-        "stateType": "msg",
-        "attributes": [],
-        "inputOverride": "allow",
-        "outputProperties": [],
-        "x": 370,
-        "y": 1040,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "31d75b23e0924f18",
-        "type": "ha-button",
-        "z": "0fba407004275a36",
-        "d": true,
-        "name": "btn",
-        "version": 0,
-        "debugenabled": false,
-        "outputs": 1,
-        "entityConfig": "970366e645f206a4",
-        "outputProperties": [
-            {
-                "property": "payload",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "entityState"
-            },
-            {
-                "property": "topic",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "triggerId"
-            },
-            {
-                "property": "data",
-                "propertyType": "msg",
-                "value": "",
-                "valueType": "entity"
-            }
-        ],
-        "x": 350,
-        "y": 860,
-        "wires": [
-            [
-                "69de7d744cbcfbcf"
             ]
         ]
     },
@@ -12387,5 +11748,178 @@
             []
         ],
         "info": "| Champ          | Exemple de valeur       | Description                                  |\n|----------------|-------------------------|----------------------------------------------|\n| Bus Number     | `1`                     | `/dev/i2c-1` (Raspberry Pi).                 |\n| Bus Address    | `0x50` ou `80`          | Adresse I²C de l'esclave (7 bits).           |\n| Command        | `0x00`                  | Registre/commande (optionnel).               |\n| Payload        | `[0xAA, 0xBB]`          | Données à envoyer.                           |\n| Send bytes     | `2`                     | Nombre d'octets à envoyer.                   |\n| Name           | `EEPROM Write`          | Nom personnalisé (optionnel).                |\n\n"
+    },
+    {
+        "id": "911a8dc2df685c10",
+        "type": "openweathermap",
+        "z": "0fba407004275a36",
+        "d": true,
+        "name": "",
+        "wtype": "current",
+        "lon": "",
+        "lat": "",
+        "city": "Les Genevez",
+        "country": "Switzerland",
+        "language": "fr",
+        "x": 290,
+        "y": 320,
+        "wires": [
+            [
+                "76907eb2ea45ef34"
+            ]
+        ]
+    },
+    {
+        "id": "fc41f428b7e53ef0",
+        "type": "openweathermap in",
+        "z": "0fba407004275a36",
+        "d": true,
+        "name": "",
+        "wtype": "current",
+        "lon": "",
+        "lat": "",
+        "city": "Les Genevez",
+        "country": "Switzerland",
+        "language": "fr",
+        "x": 290,
+        "y": 360,
+        "wires": [
+            [
+                "76907eb2ea45ef34"
+            ]
+        ]
+    },
+    {
+        "id": "071cb517b907c195",
+        "type": "ha-binary-sensor",
+        "z": "0fba407004275a36",
+        "d": true,
+        "name": "bin",
+        "entityConfig": "4e375c64d933c529",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 370,
+        "y": 1040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "31d75b23e0924f18",
+        "type": "ha-button",
+        "z": "0fba407004275a36",
+        "d": true,
+        "name": "btn",
+        "version": 0,
+        "debugenabled": false,
+        "outputs": 1,
+        "entityConfig": "970366e645f206a4",
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "triggerId"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            }
+        ],
+        "x": 350,
+        "y": 860,
+        "wires": [
+            [
+                "69de7d744cbcfbcf"
+            ]
+        ]
+    },
+    {
+        "id": "8687a0a93a8240d0",
+        "type": "ha-sensor",
+        "z": "0fba407004275a36",
+        "d": true,
+        "name": "hr",
+        "entityConfig": "c8b43f2e06c4ab65",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 350,
+        "y": 1100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bc171953c9cd278e",
+        "type": "ha-sensor",
+        "z": "0fba407004275a36",
+        "d": true,
+        "name": "nb",
+        "entityConfig": "c8b43f2e06c4ab65",
+        "version": 1,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [],
+        "inputOverride": "allow",
+        "outputProperties": [],
+        "x": 350,
+        "y": 1160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c55778a44510b3f4",
+        "type": "ha-switch",
+        "z": "0fba407004275a36",
+        "d": true,
+        "name": "s 2",
+        "version": 0,
+        "debugenabled": false,
+        "inputs": 0,
+        "outputs": 2,
+        "entityConfig": "b895c8447c24bf3d",
+        "enableInput": false,
+        "outputOnStateChange": true,
+        "outputProperties": [
+            {
+                "property": "outputType",
+                "propertyType": "msg",
+                "value": "state change",
+                "valueType": "str"
+            },
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            }
+        ],
+        "x": 370,
+        "y": 980,
+        "wires": [
+            [
+                "79a262ddb72d11c4"
+            ],
+            [
+                "4994a8efe0c21aa0"
+            ]
+        ]
     }
 ]
