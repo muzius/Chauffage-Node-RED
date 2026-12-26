@@ -1827,6 +1827,7 @@
         "id": "5566289a03c56ba2",
         "type": "arduino out",
         "z": "b4a9d9fc0fb382cd",
+        "d": true,
         "name": "",
         "pin": "13",
         "state": "OUTPUT",
@@ -3395,6 +3396,7 @@
         "id": "c235ae1f961fb926",
         "type": "serial in",
         "z": "b4a9d9fc0fb382cd",
+        "d": true,
         "name": "",
         "serial": "e2ebcde4fd4b7414",
         "x": 130,
@@ -3984,6 +3986,7 @@
         "id": "96cb8343b8fd0ce3",
         "type": "ui-state-timeline",
         "z": "bad0d5e8ce8cf0c6",
+        "d": true,
         "group": "45f5ebcd30441960",
         "name": "",
         "order": 2,
@@ -4007,12 +4010,17 @@
         ],
         "timelineTimeFormat": "h:mm A",
         "detailsTimeFormat": "DD/M/YY hh:mm",
+        "timeZone": "browser",
+        "customTimeZone": "",
         "minTimeLabelGap": 6,
         "liveUpdate": true,
+        "liveUpdateInterval": 5,
         "rangeLimit": 24,
         "rangeLimitUnit": "3600",
         "showTimeMarkers": true,
         "showOnlyStartEndTimes": true,
+        "persistState": true,
+        "outputOnClick": false,
         "x": 530,
         "y": 80,
         "wires": [
@@ -5373,12 +5381,17 @@
         ],
         "timelineTimeFormat": "HH:mm",
         "detailsTimeFormat": "HH:mm",
+        "timeZone": "browser",
+        "customTimeZone": "",
         "minTimeLabelGap": 6,
         "liveUpdate": true,
+        "liveUpdateInterval": 5,
         "rangeLimit": 2,
         "rangeLimitUnit": "3600",
         "showTimeMarkers": true,
         "showOnlyStartEndTimes": false,
+        "persistState": true,
+        "outputOnClick": false,
         "x": 490,
         "y": 400,
         "wires": [
@@ -7926,7 +7939,7 @@
         "z": "e93be114ec7eee96",
         "name": "HA/MCT/HL1t",
         "server": "a5986c3613f86bbc",
-        "version": 6,
+        "version": 7,
         "outputs": 1,
         "exposeAsEntityConfig": "",
         "entities": {
@@ -7937,10 +7950,10 @@
             "regex": []
         },
         "outputInitially": false,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
+        "conditions": {
+            "condition": "and",
+            "conditions": []
+        },
         "outputOnlyOnStateChange": false,
         "for": "0",
         "forType": "num",
@@ -7986,7 +7999,7 @@
         "z": "e93be114ec7eee96",
         "name": "HA/MCT/TLS",
         "server": "a5986c3613f86bbc",
-        "version": 6,
+        "version": 7,
         "outputs": 1,
         "exposeAsEntityConfig": "",
         "entities": {
@@ -7997,10 +8010,10 @@
             "regex": []
         },
         "outputInitially": false,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
+        "conditions": {
+            "condition": "and",
+            "conditions": []
+        },
         "outputOnlyOnStateChange": false,
         "for": "0",
         "forType": "num",
@@ -8046,7 +8059,7 @@
         "z": "e93be114ec7eee96",
         "name": "HA/SoledgeLan/VersRéseau",
         "server": "a5986c3613f86bbc",
-        "version": 6,
+        "version": 7,
         "outputs": 1,
         "exposeAsEntityConfig": "",
         "entities": {
@@ -8057,10 +8070,10 @@
             "regex": []
         },
         "outputInitially": false,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
+        "conditions": {
+            "condition": "and",
+            "conditions": []
+        },
         "outputOnlyOnStateChange": false,
         "for": "0",
         "forType": "num",
@@ -8267,7 +8280,7 @@
         "z": "e93be114ec7eee96",
         "name": "HA/SoledgeLan/EnergieSolaire",
         "server": "a5986c3613f86bbc",
-        "version": 6,
+        "version": 7,
         "outputs": 1,
         "exposeAsEntityConfig": "",
         "entities": {
@@ -8278,10 +8291,10 @@
             "regex": []
         },
         "outputInitially": false,
-        "stateType": "str",
-        "ifState": "",
-        "ifStateType": "str",
-        "ifStateOperator": "is",
+        "conditions": {
+            "condition": "and",
+            "conditions": []
+        },
         "outputOnlyOnStateChange": false,
         "for": "0",
         "forType": "num",
